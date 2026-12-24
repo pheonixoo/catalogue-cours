@@ -25,12 +25,14 @@ import { Catalogue } from '../../services/catalogue';
 })
 export class ListeCours {
 
-  private catalogue = inject(Catalogue);
+  readonly catalogue = inject(Catalogue);
 
   recherche = '';
   tri: 'asc' | 'desc' = 'asc';
 
-  cours: Cours[] = this.catalogue.lister();
+  get cours(): Cours[] {
+  return this.catalogue.lister();
+}
 
   @Output() coursSelectionne = new EventEmitter<Cours>();
 
