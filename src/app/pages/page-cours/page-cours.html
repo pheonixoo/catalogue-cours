@@ -1,0 +1,12 @@
+<app-liste-cours
+  (coursSelectionne)="recevoirCours($event)">
+</app-liste-cours>
+
+@if (coursRecu; as c) {
+  <div>
+    <h2>Cours reçu par le parent</h2>
+    <p>Titre : {{ c.titre }}</p>
+    <p>Catégorie : {{ c.categorie }}</p>
+    <p>Durée : {{ c.duree }}</p>
+  </div>
+}

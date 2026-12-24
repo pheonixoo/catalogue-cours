@@ -1,14 +1,19 @@
 <app-en-tete></app-en-tete>
 
 <nav class="menu">
-  <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+  <a routerLink="/" routerLinkActive="actif"
+     [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
 
   <a routerLink="/cours" routerLinkActive="actif">Catalogue</a>
 
-  <a routerLink="/mes-inscriptions" routerLinkActive="actif">Mes inscriptions</a>
-
   @if (session.connecte()) {
-    <button (click)="deconnecter()">Déconnexion ({{ session.nom() }})</button>
+    <a routerLink="/mes-inscriptions" routerLinkActive="actif">
+      Mes inscriptions
+    </a>
+
+    <button (click)="deconnecter()">
+      Déconnexion ({{ session.nom() }})
+    </button>
   } @else {
     <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
   }

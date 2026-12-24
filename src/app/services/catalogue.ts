@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Cours } from '../donnees/cours';
 
@@ -8,6 +8,9 @@ import { Cours } from '../donnees/cours';
 export class Catalogue {
   private http = inject(HttpClient);
   private apiUrl = 'http://localhost:3000/cours';
+  readonly categories = computed(() =>
+  [...new Set(this.cours().map(c => c.categorie))].sort()
+  );
 
   private _cours = signal<Cours[]>([]);
   readonly cours = this._cours.asReadonly();

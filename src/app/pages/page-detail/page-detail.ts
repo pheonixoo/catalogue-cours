@@ -1,5 +1,4 @@
-
-import { Component, Input, inject } from '@angular/core';
+import { Component, input, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Cours } from '../../donnees/cours';
 import { Catalogue } from '../../services/catalogue';
@@ -14,9 +13,9 @@ import { DetailCours } from '../../composants/detail-cours/detail-cours';
 export class PageDetail {
   private catalogue = inject(Catalogue);
 
-  @Input() id = '';
+  id = input.required<string>();
 
   get cours(): Cours | undefined {
-    return this.catalogue.trouver(Number(this.id));
+    return this.catalogue.trouver(Number(this.id()));
   }
 }

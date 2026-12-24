@@ -36,5 +36,22 @@
       "places": 20
     }
   ],
-  "inscriptions": []
+  "inscriptions": [
+    {
+      "coursId": 1,
+      "nom": "AZIZ FER",
+      "email": "SDS@GMAIL.COM",
+      "niveau": "intermediaire",
+      "date": "2026-12-24T22:00:26.618Z",
+      "id": 1
+    },
+    {
+      "coursId": 5,
+      "nom": "AZIZ FER",
+      "email": "SDS@GMAIL.COM",
+      "niveau": "debutant",
+      "date": "2026-12-24T22:00:45.194Z",
+      "id": 2
+    }
+  ]
 }

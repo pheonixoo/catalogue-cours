@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, effect } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Catalogue } from '../../services/catalogue';
@@ -17,4 +17,12 @@ export class MesInscriptions {
   catalogue = inject(Catalogue);
   session = inject(Session);
 
+  constructor() {
+    effect(() => {
+      console.log(
+        'Nombre inscriptions :',
+        this.inscriptions.nombreInscriptions()
+      );
+    });
+  }
 }

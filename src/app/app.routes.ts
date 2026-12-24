@@ -1,17 +1,16 @@
-
 import { Routes } from '@angular/router';
 import { Inscription } from './pages/inscription/inscription';
 import { Accueil } from './pages/accueil/accueil';
 import { PageDetail } from './pages/page-detail/page-detail';
 import { Connexion } from './pages/connexion/connexion';
 import { Introuvable } from './pages/introuvable/introuvable';
-import { ListeCours } from './composants/liste-cours/liste-cours';
+import { PageCours } from './pages/page-cours/page-cours';
 import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   { path: '', component: Accueil, title: 'Accueil' },
 
-  { path: 'cours', component: ListeCours, title: 'Catalogue' },
+  { path: 'cours', component: PageCours, title: 'Catalogue' },
 
   { path: 'cours/:id', component: PageDetail, title: 'Détail du cours' },
 
@@ -25,12 +24,13 @@ export const routes: Routes = [
     canActivate: [authGuard],
     title: 'Mes inscriptions'
   },
+
   {
-  path: 'cours/:id/inscription',
-  component: Inscription,
-  canActivate: [authGuard],
-  title: 'Inscription'
-},
+    path: 'cours/:id/inscription',
+    component: Inscription,
+    canActivate: [authGuard],
+    title: 'Inscription'
+  },
 
   { path: '**', component: Introuvable, title: 'Page introuvable' },
 ];

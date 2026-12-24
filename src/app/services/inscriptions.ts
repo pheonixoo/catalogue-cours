@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { InscriptionCours } from '../donnees/inscription-cours';
 
@@ -10,6 +10,7 @@ export class Inscriptions {
   private apiUrl = 'http://localhost:3000/inscriptions';
 
   private _liste = signal<InscriptionCours[]>([]);
+  readonly nombreInscriptions = computed(() => this.liste().length);
   readonly liste = this._liste.asReadonly();
 
   readonly loading = signal(false);
